@@ -1,0 +1,20 @@
+A117339 eventual periodicity formalization
+
+The Baker development in A117339/Baker.lean incorporates material from
+RiemannMasullo, revision 89c238a735ad91e7b6bb43ab17ddf795fe539b98,
+under the Apache License, Version 2.0. The material was adapted for the
+A117339 proof, assembled into one module, and updated for the Lean 4.35.0
+toolchain and its corresponding Mathlib revision.
+https://github.com/mccorvie/riemann-masullo/pull/7682
+
+The upstream Lean port uses the HOL Light Baker development at revision
+1a0c0e6b182cd9e271946ba8d78f7942619f4acb. The source file retains the
+University of Cambridge, John Harrison and others attribution, the
+HOL Light redistribution conditions, and the disclaimer.
+https://github.com/jrh13/hol-light/tree/1a0c0e6b182cd9e271946ba8d78f7942619f4acb/Baker
+
+The recurrence and theorem statement follow the Left to Solve A117339
+problem and Zak Seidov's OEIS conjecture. The Lean statement was adapted
+to the module system for the separate Challenge and Solution builds.
+https://lefttosolve.com/p/oeis-a117339
+https://oeis.org/A117339

@@ -1,0 +1,96 @@
+version: "v0.4"
+
+project:
+  name: "Eventual periodicity for OEIS A117339"
+  description: >-
+    The Fibonacci-like recurrence in OEIS A117339 is eventually periodic
+    for every pair of positive integer starting values. Each step adds
+    the preceding two terms. A prime sum is kept, and a composite sum is
+    divided once by its largest prime factor.
+  authors: [Fengshi Zhan]
+  responsible_maintainers: [Fengshi Zhan]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: [math.NT]
+  msc2020: [11B37]
+
+sources:
+  - title: "OEIS A117339 via the R3 parity bounds"
+    type: other
+    id: "https://github.com/lefttosolve2/open-math-agents/commit/44f710079e1fd0ecb533af8feca7fd4e61b7cbf4"
+    location: "https://github.com/lefttosolve2/open-math-agents/pull/187349"
+    relationship: independently-proves
+    note: >-
+      The modular proof passed local Comparator verification before this
+      pull request opened. The Left to Solve submission uses the R3 parity
+      reduction and splits the proof across files to fit the default 512 KiB
+      per-file limit. This project proves the same theorem directly in its
+      own Lean modules and shares proof ideas with the R3 version.
+  - title: "OEIS A117339: recurrence and conjecture"
+    location: "https://oeis.org/A117339"
+    contributors:
+      - name: "Zak Seidov"
+        role: "problem proposer"
+    relationship: background
+  - title: "Transcendental Number Theory, Chapter 3: Lower bounds for linear forms"
+    type: book
+    authors: ["Alan Baker"]
+    id: "doi:10.1017/CBO9780511565977.004"
+    relationship: background
+    note: "Theorem 3.1 is the source of the lower bound for linear forms in logarithms."
+  - title: "The Greatest Prime Factor and Recurrent Sequences"
+    type: paper
+    authors: ["Greg Back", "Mihai Caragiu"]
+    id: "doi:10.1080/00150517.2010.12428090"
+    relationship: background
+  - title: "Conway's subprime Fibonacci sequences"
+    type: paper
+    authors: ["Richard K. Guy", "Tanya Khovanova", "Julian Salazar"]
+    id: "arXiv:1207.5099"
+    relationship: background
+
+related_formalizations:
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/5176475ebe5ad502ca78890efa47cf825854b194/statements/oeis-a117339.lean"
+    relationship: other
+    note: "Original Lean statement, contributed by gblacher2 in Left to Solve PR #29615."
+  - id: "https://github.com/lefttosolve2/open-math-agents/pull/107873"
+    relationship: adapts
+    note: >-
+      Strengthens RoaringRagnar's R2.H1 descent certificate from entry
+      into a pair with a 7-smooth sum to entry into a pair with a 5-smooth sum.
+  - id: "https://github.com/lefttosolve2/open-math-agents/pull/173549"
+    relationship: other
+    note: "Parity reduction used by the Left to Solve submission."
+  - id: "https://github.com/mccorvie/riemann-masullo/tree/89c238a735ad91e7b6bb43ab17ddf795fe539b98/RiemannMasullo/ForMathlib/NumberTheory/Transcendental/Baker"
+    relationship: adapts
+    note: "Lean port of Baker's estimate adapted for this proof."
+  - id: "https://github.com/jrh13/hol-light/tree/1a0c0e6b182cd9e271946ba8d78f7942619f4acb/Baker"
+    relationship: builds-on
+    note: "HOL Light source of the Lean port."
+
+status:
+  scope: >-
+    The starting index and positive period may depend on the two seeds.
+    Cycle classification, basins of attraction, and effective bounds are
+    outside the scope of the theorem.
+
+fidelity:
+  divergences: "Lean indexes terms from zero. OEIS starts at one."
+
+automation:
+  methods:
+    - method: agent
+      models: ["gpt-6.2-sol"]
+      framework: "OpenAI Codex"
+  notes: >-
+    Fengshi Zhan selected the problem from Left to Solve, asked Codex to
+    solve it, and maintains the repository. Codex developed the argument
+    and wrote the original Lean proof using Mathlib. Codex also ported the
+    proof to the modular project and drafted parts of the submission
+    documentation. Fengshi Zhan has not independently understood or reviewed
+    the proof.
+
+review:
+  status: unchecked
+  notes: "The proof passed local Comparator verification with the Lean and NanoDa kernels."

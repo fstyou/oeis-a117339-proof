@@ -1,0 +1,99 @@
+# Lean and Lake build products
+.lake/
+*.olean
+*.olean.*
+*.ilean
+*.ilean.hash
+
+# macOS
+.DS_Store
+._*
+__MACOSX/
+.Spotlight-V100/
+.Trashes/
+.fseventsd/
+
+# Windows
+Thumbs.db
+ehthumbs.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.stackdump
+
+# Linux desktops
+.directory
+.Trash-*/
+
+# Editor backups, local workspace state, and office lock files
+*~
+*.swp
+*.swo
+*.swn
+*.sublime-workspace
+/.idea/workspace.xml
+/.idea/tasks.xml
+/.idea/shelf/
+/.vscode/ipch/
+/.history/
+~$*
+.~lock.*#
+
+# Local environment files
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+
+# Python and Jupyter caches and environments
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+/venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+
+# SageMath, MATLAB, Octave, and R session files
+*.sage.py
+*.asv
+octave-workspace
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+
+# LaTeX auxiliary files
+*.aux
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.nav
+*.run.xml
+*.snm
+*.synctex
+*.synctex.gz
+*.toc
+
+# Common build and dependency directories
+/build/
+/dist/
+node_modules/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
